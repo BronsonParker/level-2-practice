@@ -26,7 +26,23 @@ let myList = [];
 //       - put addButton inside row, then row inside results
 //   - After the function: searchButton calls search on click.
 
+async function search () {
+    let url = `https://api.tvmaze.com/search/people?q=${searchBox.value}`
 
+    try {
+        let response = await fetch(url);
+        let data = response.json();
+        console.log(data);
+        results.textContent = "";
+    }
+    
+    data.forEach (function (actors)) {
+        let actors = "item.person.name"
+        let row = document.createElement("li");
+        row.textContent = actors;
+        let addButton = btn
+    }
+}
 
 // Step 2: add a name to myList, and save it
 //   - Make a function called addToList that takes name.
